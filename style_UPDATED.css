@@ -1,0 +1,344 @@
+/* ===== Merged UI CSS (scoped) ===== */
+/* ===== Unified Color Tokens ===== */
+:root{ /* Global CSS variables (design tokens) */
+  --bg: #0b1020; /* Background base color */
+  --panel: rgba(15, 23, 42, 0.90); /* Panel background (semi-transparent) */
+  --panel-solid: #111a2e; /* Panel solid background */
+  --border: #334155; /* Primary border color */
+  --border-2: #475569; /* Secondary border color */
+  --text: #e2e8f0; /* Primary text color */
+  --muted: #94a3b8; /* Muted/secondary text color */
+
+  --accent: #22d3ee;     /* cyan */
+  --accent-2: #9a5bff;   /* violet */
+  --accent-soft: rgba(34, 211, 238, 0.18); /* Soft accent glow 1 */
+  --accent-2-soft: rgba(154, 91, 255, 0.18); /* Soft accent glow 2 */
+
+  --btn-grad: linear-gradient(90deg, var(--accent-2), var(--accent)); /* Main button gradient */
+  --btn-grad-soft: linear-gradient(90deg, var(--accent), #4EE2B6); /* Secondary/soft button gradient */
+}
+* { box-sizing: border-box; } /* Use border-box sizing globally */
+body { margin: 0; background: radial-gradient(circle at 20% 0%, var(--accent-soft) 0%, transparent 45%), radial-gradient(circle at 85% 110%, var(--accent-2-soft) 0%, transparent 50%), var(--bg); color: var(--text); } /* Global page background + text color */
+
+
+/* ===== Character Generator (scoped from styles.css) ===== */
+.character-app { /* Character app wrapper styles */
+  background: transparent;
+  color: var(--text);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  padding: 20px;
+}
+.character-app .container { /* Character app wrapper styles */
+  max-width: 700px;
+  margin: auto;
+  background: var(--panel);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.55);
+  border: 1px solid var(--border);
+}
+.character-app h1 { text-align: center; color: var(--accent); text-shadow: 0 0 12px rgba(34,211,238,0.35); } /* Character app wrapper styles */
+.character-app h2 { border-bottom: 1px solid var(--border); padding-bottom: 5px; margin-top: 30px; color: var(--accent-2); } /* Character app wrapper styles */
+.character-app .row { display: flex; gap: 15px; } /* Character app wrapper styles */
+.character-app .col { flex: 1; } /* Character app wrapper styles */
+.character-app label { display: block; margin-top: 15px; font-weight: bold; color: var(--muted); font-size: 0.9em; } /* Character app wrapper styles */
+.character-app textarea, .character-app select, .character-app input { /* Character app wrapper styles */
+  width: 100%; box-sizing: border-box;
+  padding: 12px; margin-top: 5px; border-radius: 8px;
+  border: 1px solid var(--border-2);
+  background: var(--bg);
+  color: var(--text);
+}
+.character-app textarea { resize: vertical; min-height: 80px; } /* Character app wrapper styles */
+.character-app /* Tabs */
+.tab-container { display: flex; gap: 10px; margin-top: 10px; }
+.character-app .tab-btn { flex: 1; padding: 10px; background: var(--panel-solid); border: 1px solid var(--border); color: var(--muted); cursor: pointer; border-radius: 8px; font-weight: bold; } /* Character app wrapper styles */
+.character-app .tab-btn.active { background: rgba(154, 91, 255, 0.28); color: var(--text); border-color: var(--accent-2); } /* Character app wrapper styles */
+.character-app button[type="submit"] { /* Character app wrapper styles */
+  margin-top: 30px; padding: 15px; width: 100%;
+  background: var(--btn-grad);
+  color: white; border: none; border-radius: 10px;
+  font-weight: bold; font-size: 1.1em; cursor: pointer;
+  box-shadow: 0 4px 15px rgba(154, 91, 255, 0.4);
+  transition: transform 0.2s;
+}
+.character-app button[type="submit"]:hover { transform: scale(1.02); } /* Character app wrapper styles */
+.character-app /* Storyboard button uses the same style as the original submit */
+#generateStoryBtn {
+  margin-top: 30px; padding: 15px; width: 100%;
+  background: var(--btn-grad);
+  color: white; border: none; border-radius: 10px;
+  font-weight: bold; font-size: 1.1em; cursor: pointer;
+  box-shadow: 0 4px 15px rgba(154, 91, 255, 0.4);
+  transition: transform 0.2s;
+}
+.character-app #generateStoryBtn:hover { transform: scale(1.02); } /* Character app wrapper styles */
+.character-app #generateStoryBtn:disabled { /* Character app wrapper styles */
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+.character-app /* --- FIXED PROMPT OUTPUT BOX --- */
+#promptOutput { /* Prompt output box styling + overflow handling */
+  background: rgba(0,0,0,0.55); 
+  padding: 15px; 
+  border-radius: 8px;
+  font-size: 0.85em; 
+  color: var(--accent); 
+  border: 1px solid var(--border);
+  
+  /* These lines fix the overflow and wrapping issues */
+  white-space: pre-wrap;       
+  word-wrap: break-word;       
+  overflow-wrap: break-word;   
+  max-height: 300px;           
+  overflow-y: auto;
+}
+.character-app #parallaxCanvas { width: 100%; border-radius: 12px; margin-top: 20px; cursor: move; border: 1px solid #5A408D; } /* Character app wrapper styles */
+.character-app .story-grid { /* Character app wrapper styles */
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px; margin-top: 20px;
+}
+.character-app .story-frame img { width: 100%; border-radius: 8px; border: 1px solid var(--border); } /* Character app wrapper styles */
+.character-app .story-loader { /* Character app wrapper styles */
+  border: 4px solid var(--border); border-top: 4px solid var(--accent-2); border-radius: 50%;
+  width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 20px auto;
+}
+
+@keyframes spin { 100% { transform: rotate(360deg); } /* Spinner rotation animation */
+ }
+.character-app /* --- PROMPT PREVIEW --- */
+#promptPreview { /* Prompt preview box styling + overflow handling */
+  background: rgba(0,0,0,0.55);
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 0.85em;
+  color: var(--accent-2);
+  border: 1px solid var(--border);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  max-height: 240px;
+  overflow-y: auto;
+}
+.character-app /* --- BUTTONS (consistent + interactable) --- */
+.primary-btn { /* Primary button styling */
+  margin-top: 25px;
+  padding: 15px;
+  width: 100%;
+  background: var(--btn-grad-soft);
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 1.05em;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 255, 204, 0.25);
+  transition: transform 0.2s, opacity 0.2s;
+}
+.character-app .primary-btn:hover { transform: scale(1.02); } /* Character app wrapper styles */
+.character-app .primary-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; } /* Character app wrapper styles */
+.character-app .secondary-btn { /* Character app wrapper styles */
+  margin-top: 12px;
+  padding: 12px;
+  width: 100%;
+  background: var(--panel-solid);
+  color: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.character-app .secondary-btn:hover { filter: brightness(1.1); } /* Character app wrapper styles */
+.character-app .copy-btn { /* Character app wrapper styles */
+  margin-top:10px;
+  padding: 10px;
+  background: #00FFCC;
+  color: #000;
+  font-weight: bold;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+}
+.character-app .copy-btn:hover { filter: brightness(1.05); } /* Character app wrapper styles */
+.character-app .copy-btn:disabled { opacity: 0.45; cursor: not-allowed; } /* Character app wrapper styles */
+.character-app #mainImage {max-height:720px; object-fit:contain; background:#0a0a18;} /* Character app wrapper styles */
+.character-app /* Open image button (under each generated image) */
+.open-img-btn {
+  margin-top:10px;
+  padding: 10px;
+  width: 100%;
+  background: var(--panel-solid);
+  color: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.character-app .open-img-btn:hover { filter: brightness(1.1); } /* Character app wrapper styles */
+.character-app /* Loading state for first generate button */
+.primary-btn.is-loading { /* Primary button styling */
+  opacity: 0.55;
+  cursor: wait;
+  position: relative;
+}
+.character-app .primary-btn.is-loading::after { /* Character app wrapper styles */
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  margin-left: 10px;
+  vertical-align: -2px;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ===== Music Generator (scoped from style_final.css) ===== */
+.music-app /* --- Global --- */
+.music-app { font-family: 'Inter', sans-serif; background: transparent; color: var(--text); padding: 20px; } /* Music app wrapper styles */
+.music-app .hidden { display: none !important; } /* Music app wrapper styles */
+.music-app .container { width: 100%; max-width: 700px; margin: auto; padding: 25px; background: var(--panel); border-radius: 15px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.55); border: 1px solid var(--border); } /* Music app wrapper styles */
+.music-app .title { font-size: 28.8px; font-weight: 800; text-align: center; margin: 0 0 24px 0; color: #fff; } /* Music app wrapper styles */
+.music-app .badge { background: var(--accent-2); color: #000; font-size: 12.8px; padding: 2px 8px; border-radius: 4px; vertical-align: middle; margin-left: 8px; } /* Music app wrapper styles */
+.music-app .section-header { color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin: 24px 0 8px 0; border-bottom: 1px solid var(--border); padding-bottom: 5px; } /* Music app wrapper styles */
+.music-app /* --- Controls --- */
+.controls-area { display: flex; flex-direction: column; gap: 16px; }
+.music-app .control-label { display: block; font-size: 12.8px; color: #cbd5e1; margin-bottom: 6.4px; font-weight: 500; } /* Music app wrapper styles */
+.music-app .mini-label { font-size: 11.2px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; font-weight: 700; } /* Music app wrapper styles */
+.music-app .form-input, .music-app .form-select, .music-app .form-textarea { width: 100%; padding: 12px; background-color: var(--bg); border: 1px solid var(--border-2); border-radius: 8px; color: #fff; font-family: inherit; font-size: 14.4px; transition: border 0.2s; } /* Music app wrapper styles */
+.music-app .form-input:focus, .music-app .form-select:focus, .music-app .form-textarea:focus { outline: none; border-color: var(--accent); } /* Music app wrapper styles */
+.music-app .select-wrapper { position: relative; } /* Music app wrapper styles */
+.music-app .select-wrapper::after { content: "▼"; font-size: 11.2px; color: var(--muted); position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; } /* Music app wrapper styles */
+.music-app .form-select { appearance: none; cursor: pointer; } /* Music app wrapper styles */
+.music-app /* --- Dynamic Rows --- */
+.genre-row, .music-app .lyrics-section {
+  background: #1e293b;
+  border: 1px dashed #334155;
+  border-radius: 12px;
+  padding: 8px;
+  margin-bottom: 8px;
+  max-width: 100%;
+}
+.music-app .lyrics-section { padding: 16px; margin-top: 8px; } /* Music app wrapper styles */
+.music-app .lyrics-section label { margin-top: 8px; display: block; font-weight: 500; font-size: 12.8px; color: var(--muted); } /* Music app wrapper styles */
+.music-app .lyrics-section input, .music-app .lyrics-section textarea, .music-app .lyrics-section select { margin-bottom: 8px; } /* Music app wrapper styles */
+.music-app /* --- Construction & Vocal Zones --- */
+.construction-zone { background-color: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.music-app .vocal-zone { border-color: var(--accent); box-shadow: inset 0 0 15px rgba(245, 158, 11, 0.05); } /* Music app wrapper styles */
+.music-app .grid-2-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; } /* Music app wrapper styles */
+.music-app .toggle-container { display: flex; align-items: center; height: 100%; } /* Music app wrapper styles */
+.music-app .toggle-label { font-size: 14.4px; color: #cbd5e1; margin-left: 8px; cursor: pointer; } /* Music app wrapper styles */
+.music-app input[type="checkbox"] { width: 19.2px; height: 19.2px; accent-color: var(--accent); cursor: pointer; } /* Music app wrapper styles */
+.music-app /* --- Buttons --- */
+#generate-btn { width: 100%; padding: 16px; border-radius: 12px; font-weight: 700; font-size: 17.6px; color: #000; background: var(--btn-grad); border: none; cursor: pointer; margin-top: 16px; transition: transform 0.1s; } /* Main generate button styling */
+.music-app #generate-btn:hover { filter: brightness(1.1); } /* Music app wrapper styles */
+.music-app #generate-btn:active { transform: scale(0.98); } /* Music app wrapper styles */
+.music-app #generate-btn:disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(1); } /* Music app wrapper styles */
+.music-app .secondary-btn { width: 100%; padding: 9.6px; border-radius: 8px; font-weight: 600; font-size: 13.6px; color: #e2e8f0; background: var(--panel-solid); border: 1px solid var(--border-2); cursor: pointer; transition: background 0.2s; } /* Music app wrapper styles */
+.music-app .secondary-btn:hover { background: #475569; } /* Music app wrapper styles */
+.music-app .secondary-btn:active { transform: scale(0.98); } /* Music app wrapper styles */
+.music-app .help-text { font-size: 11.2px; color: #64748b; font-style: italic; margin-top: 4px; } /* Music app wrapper styles */
+.music-app /* --- Prompt Preview --- */
+.prompt-preview { /* Music prompt preview styling */
+  white-space: pre-wrap;
+  background-color: rgba(0,0,0,0.55);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 13.6px;
+  color: var(--accent); 
+  max-height: 280px;
+  overflow: auto;
+  margin-top: 8px;
+  font-family: monospace;
+}
+.music-app /* --- Audio Slots --- */
+.audio-slot { background: rgba(0,0,0,0.55); padding: 15px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 16px; } /* Generated audio slot container */
+.music-app .slot-label { display: block; font-size: 11.2px; color: var(--accent); margin-bottom: 5px; text-transform: uppercase; font-weight: 700; } /* Music app wrapper styles */
+.music-app .placeholder-text { font-size: 12.8px; color: #64748b; font-style: italic; } /* Music app wrapper styles */
+.music-app .link-btn { display: block; text-align: center; padding: 10px; background: var(--btn-grad); color: #000; text-decoration: none; font-weight: bold; border-radius: 6px; margin-bottom: 8px; transition: filter 0.2s; } /* Music app wrapper styles */
+.music-app .link-btn:hover { filter: brightness(1.1); } /* Music app wrapper styles */
+.music-app .id-badge { font-size: 12.8px; color: var(--muted); margin: 5px 0; display: flex; align-items: center; } /* Music app wrapper styles */
+.music-app .copy-btn { background: #333; border: 1px solid #555; color: #ccc; cursor: pointer; padding: 2px 6px; border-radius: 4px; margin-left: 8px; font-size: 11.2px; transition: background 0.2s; } /* Music app wrapper styles */
+.music-app .copy-btn:hover { background: #444; } /* Music app wrapper styles */
+.music-app .url-text { font-size: 11.2px; color: #64748b; word-break: break-all; background: #0f172a; padding: 5px; border-radius: 4px; margin-top: 5px; font-family: monospace; } /* Music app wrapper styles */
+.music-app .track-image { width: 60px; height: 60px; border-radius: 6px; margin-right: 15px; float: left; object-fit: cover; border: 1px solid var(--border); } /* Music app wrapper styles */
+.music-app #message-box { text-align: center; color: #ef4444; margin-top: 10px; font-size: 14.4px; white-space: pre-wrap; } /* Music app wrapper styles */
+.music-app #btn-loader svg { animation: spin 1s linear infinite; height: 20px; width: 20px; display: inline-block; margin-right: 8px; vertical-align: middle; } /* Music app wrapper styles */
+
+@keyframes spin { from { transform: rotate(0deg); } /* Spinner rotation animation */
+  to { transform: rotate(360deg); } /* Music app wrapper styles */
+ }
+.music-app /* --- Influences --- */
+.influences-block { display: flex; flex-direction: column; gap: 12px; } /* Influences layout wrapper */
+.music-app .influence-sub { /* Music app wrapper styles */
+  background: #0f172a;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+.music-app .influence-sub-title { /* Music app wrapper styles */
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.music-app .influence-item-row { /* Music app wrapper styles */
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+.music-app .influence-item-row .secondary-btn { width: auto; } /* Music app wrapper styles */
+
+
+@media (max-width: 520px) { /* Responsive layout breakpoint */
+  .influence-item-row { grid-template-columns: 1fr; }
+.music-app .influence-item-row .secondary-btn { width: 100%; } /* Music app wrapper styles */
+
+}
+.music-app /* --- Persona Voice Consistency --- */
+.persona-box { /* Persona UI container */
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px dashed #334155;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.6);
+}
+.music-app .persona-header { /* Music app wrapper styles */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.music-app .persona-toggle { /* Music app wrapper styles */
+  display: flex;
+  align-items: center;
+  gap: 6.4px;
+  font-size: 13.6px;
+  color: #cbd5e1;
+}
+.music-app .persona-status { /* Music app wrapper styles */
+  margin-top: 8px;
+  font-size: 13.6px;
+  color: var(--muted);
+}
+.music-app .persona-status--active { /* Music app wrapper styles */
+  color: #22c55e;
+}
+.music-app .persona-actions { /* Music app wrapper styles */
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+
+@media (min-width: 520px) { /* Responsive layout breakpoint */
+  .persona-actions { grid-template-columns: 1fr 1fr; }
+
+}

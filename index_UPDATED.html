@@ -1,0 +1,276 @@
+<!DOCTYPE html> <!-- Declares HTML5 document type -->
+<html lang="en"> <!-- Root document element (language set here) -->
+<head> <!-- Document metadata + links (not visible UI) -->
+  <meta charset="UTF-8" /> <!-- Sets character encoding to UTF-8 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Responsive layout on mobile (viewport scaling) -->
+  <title>AI Artist Studio – Character + Music</title> <!-- Browser tab title -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Preconnect for faster font loading -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- Preconnect for faster font loading -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet"> <!-- Loads Inter font from Google Fonts -->
+
+  <link rel="stylesheet" href="style_UPDATED.css" /> <!-- Loads external CSS -->
+</head> <!-- End of head -->
+<body> <!-- Start of visible page content -->
+
+  <!-- ===================== CHARACTER GENERATOR (FIRST IN UI) ===================== -->
+  <section class="character-app"> <!-- Section wrapper: .character-app -->
+<div class="container">
+    <h1>AI Artist – Character Generator</h1>
+
+    <form id="characterForm"> <!-- Element hook for JS/CSS: #characterForm -->
+      <h2>1. Identity</h2>
+      <div class="row">
+        <div class="col">
+          <label>Name</label>
+          <input type="text" id="charName" placeholder="ex: Kevin" required> <!-- Element hook for JS/CSS: #charName -->
+        </div>
+        <div class="col">
+          <label>Age</label>
+          <input type="number" id="charAge" placeholder="25" min="1" max="1000" value="25"> <!-- Element hook for JS/CSS: #charAge -->
+        </div>
+        <div class="col">
+          <label>Gender</label>
+          <select id="charGender"> <!-- Element hook for JS/CSS: #charGender -->
+            <option>Female</option>
+            <option>Male</option>
+            <option>Non-Binary</option>
+            <option>Androgynous</option>
+          </select>
+        </div>
+      </div>
+
+      <h2>2. Origin</h2>
+      <div class="tab-container">
+        <button type="button" class="tab-btn active" id="btnReal">🌍 Real World</button> <!-- Element hook for JS/CSS: #btnReal -->
+        <button type="button" class="tab-btn" id="btnFantasy">✨ Fantasy & Sci-Fi</button> <!-- Element hook for JS/CSS: #btnFantasy -->
+      </div>
+
+      <div id="sectionReal"> <!-- Element hook for JS/CSS: #sectionReal -->
+        <label>Country of Origin</label>
+        <select id="countrySelect"></select> <!-- Element hook for JS/CSS: #countrySelect -->
+      </div>
+
+      <div id="sectionFantasy" style="display:none;"> <!-- Element hook for JS/CSS: #sectionFantasy -->
+        <label>Fantasy/Sci-Fi Archetype</label>
+        <select id="fantasySelect"></select> <!-- Element hook for JS/CSS: #fantasySelect -->
+      </div>
+
+      <h2>3. Visuals & Gear</h2>
+
+      <label>Main Musical Instrument</label>
+      <select id="instrumentSelect"></select> <!-- Element hook for JS/CSS: #instrumentSelect -->
+
+      <label>Appearance Details</label>
+      <textarea id="appearance" placeholder="e.g., 'scar over left eye, messy hair, leather jacket, gold chain'"></textarea> <!-- Element hook for JS/CSS: #appearance -->
+
+      <label>Art Style</label>
+      <select id="style"></select> <!-- Element hook for JS/CSS: #style -->
+
+      <h2>Prompt Preview</h2>
+      <div class="prompt-container">
+        <pre id="promptPreview">Waiting for input...</pre> <!-- Element hook for JS/CSS: #promptPreview -->
+      </div>
+
+      <button type="button" id="generateFirstBtn" class="primary-btn">Generate First Portrait</button> <!-- Element hook for JS/CSS: #generateFirstBtn -->
+
+      <h2>4. Storyboard</h2>
+      <label>Number of Frames</label>
+      <input type="number" id="storyFrames" value="3" min="1" max="5" disabled> <!-- Element hook for JS/CSS: #storyFrames -->
+      <div id="storyDescriptionInputs"></div> <!-- Element hook for JS/CSS: #storyDescriptionInputs -->
+
+      <button type="button" id="generateStoryBtn" class="primary-btn" disabled>Generate Storyboard Frames</button> <!-- Element hook for JS/CSS: #generateStoryBtn -->
+      <button type="button" id="resetAllBtn" class="secondary-btn">Reset / New Persona</button> <!-- Element hook for JS/CSS: #resetAllBtn -->
+    </form>
+
+    <h2>Output & Links</h2>
+    <div class="prompt-container">
+      <img id="mainImage" alt="Generated portrait will appear here" style="display:none; width:100%; border-radius:12px; border:1px solid #444; margin-bottom:12px;"> <!-- Element hook for JS/CSS: #mainImage -->
+      <button id="openImageBtn" style="display:none;" class="open-img-btn">Download image</button> <!-- Element hook for JS/CSS: #openImageBtn -->
+      <pre id="promptOutput">Waiting for input...</pre> <!-- Element hook for JS/CSS: #promptOutput -->
+</div>
+
+    <h2>Story Gallery</h2>
+    <div id="storyGallery"></div> <!-- Element hook for JS/CSS: #storyGallery -->
+  </div>
+  </section>
+
+  <!-- ===================== MUSIC GENERATOR (SECOND IN UI) ===================== -->
+<section class="music-app"> <!-- Section wrapper: .music-app -->
+<div class="container">
+<h1 class="title">AI Artist Studio <span class="badge">Pro</span></h1>
+<div class="controls-area">
+<!-- ================= SECTION 1: COMPOSITION ================= -->
+<div class="section-header">1. Composition Engine</div>
+<div class="control-group">
+<label class="control-label">Genres &amp; Subgenres</label>
+<div id="genre-container"></div> <!-- Element hook for JS/CSS: #genre-container -->
+<button class="secondary-btn" id="add-genre-btn" type="button">➕ Add Genre</button> <!-- Element hook for JS/CSS: #add-genre-btn -->
+</div>
+<div class="control-group">
+<label class="control-label">Influences</label>
+<div class="influences-block" id="influences-container"> <!-- Element hook for JS/CSS: #influences-container -->
+<div class="influence-sub">
+<div class="influence-sub-title">Artists</div>
+<div id="influence-artists"></div> <!-- Element hook for JS/CSS: #influence-artists -->
+<button class="secondary-btn" id="add-influence-artist-btn" type="button">➕ Add Artist</button> <!-- Element hook for JS/CSS: #add-influence-artist-btn -->
+</div>
+<div class="influence-sub">
+<div class="influence-sub-title">Albums</div>
+<div id="influence-albums"></div> <!-- Element hook for JS/CSS: #influence-albums -->
+<button class="secondary-btn" id="add-influence-album-btn" type="button">➕ Add Album</button> <!-- Element hook for JS/CSS: #add-influence-album-btn -->
+</div>
+<div class="influence-sub">
+<div class="influence-sub-title">Tracks</div>
+<div id="influence-tracks"></div> <!-- Element hook for JS/CSS: #influence-tracks -->
+<button class="secondary-btn" id="add-influence-track-btn" type="button">➕ Add Track</button> <!-- Element hook for JS/CSS: #add-influence-track-btn -->
+</div>
+</div>
+</div>
+<div class="control-group">
+<label class="control-label">Song Structure</label>
+<div style="margin-bottom:0.75rem;">
+<label class="mini-label" for="singing-style">Singing Style</label>
+<div class="select-wrapper">
+<select class="form-select" id="singing-style"></select> <!-- Element hook for JS/CSS: #singing-style -->
+</div>
+</div>
+<div class="construction-zone" id="song-structure"> <!-- Element hook for JS/CSS: #song-structure -->
+<div class="grid-2-col">
+<div class="field-block">
+<div class="mini-label">Tempo</div>
+<div class="select-wrapper">
+<select class="form-select" id="tempo-term"></select> <!-- Element hook for JS/CSS: #tempo-term -->
+</div>
+</div>
+<div class="field-block">
+<div class="mini-label">Time Signature</div>
+<div class="select-wrapper">
+<select class="form-select" id="time-sig"></select> <!-- Element hook for JS/CSS: #time-sig -->
+</div>
+</div>
+</div>
+<div class="grid-2-col">
+<select class="form-select" id="song-key"><option value="">Key</option></select> <!-- Element hook for JS/CSS: #song-key -->
+<select class="form-select" id="song-feel"><option value="">Feel</option></select> <!-- Element hook for JS/CSS: #song-feel -->
+</div>
+<div style="margin-top:10px;">
+<div class="mini-label">Song Instructions</div>
+<textarea class="form-textarea" id="song-desc" placeholder="e.g. Soaring strings, heavy bass, sad feeling..." rows="2"></textarea> <!-- Element hook for JS/CSS: #song-desc -->
+</div>
+</div>
+</div>
+<!-- ================= SECTION 2: LYRICS ================= -->
+<div class="section-header">2. Lyricist Studio</div>
+<div id="lyrics-sections-container"> <!-- Element hook for JS/CSS: #lyrics-sections-container -->
+<div class="lyrics-section construction-zone" id="lyrics-params"> <!-- Element hook for JS/CSS: #lyrics-params -->
+<label>Song Topic/Language: <textarea class="form-textarea" id="lyrics-keywords" rows="2"></textarea></label> <!-- Element hook for JS/CSS: #lyrics-keywords -->
+<label>Writing Style: <select class="form-select" id="lyrics-style"></select></label> <!-- Element hook for JS/CSS: #lyrics-style -->
+</div>
+</div>
+<div class="control-group">
+<button class="secondary-btn" id="lyrics-btn">Write Lyrics with AI</button> <!-- Element hook for JS/CSS: #lyrics-btn -->
+</div>
+<div class="control-group">
+<label class="control-label">Final Lyrics (Passed to Generator)</label>
+<textarea class="form-textarea" id="lyrics" placeholder="[Verse 1]..." rows="6"></textarea> <!-- Element hook for JS/CSS: #lyrics -->
+</div>
+<!-- ================= SECTION 3: VOCALS ================= -->
+<div class="section-header">3. Vocal Studio</div>
+<div class="control-group">
+<div class="construction-zone vocal-zone">
+<div class="grid-2-col">
+<div>
+<label class="control-label">Vocal Style</label>
+<div class="select-wrapper">
+<select class="form-select" id="vocal-style"> <!-- Element hook for JS/CSS: #vocal-style -->
+<option>Male Vocals</option>
+<option>Female Vocals</option>
+</select>
+</div>
+</div>
+<div class="toggle-container">
+<input id="instrumental-toggle" type="checkbox"/> <!-- Element hook for JS/CSS: #instrumental-toggle -->
+<label class="toggle-label" for="instrumental-toggle">Instrumental Only</label>
+</div>
+</div>
+<div class="voice-fix-group">
+<div class="persona-box">
+        <div class="persona-header">
+          <span class="control-label">🎭 Persona Voice Consistency</span>
+          <label class="persona-toggle">
+            <input type="checkbox" id="persona-enabled"/> <!-- Element hook for JS/CSS: #persona-enabled -->
+            <span>Use Persona</span>
+          </label>
+        </div>
+
+        <div class="persona-status" id="persona-status">No active persona.</div> <!-- Element hook for JS/CSS: #persona-status -->
+
+        <div class="grid-2-col persona-grid">
+          <div class="field-block">
+            <div class="mini-label">Select Track</div>
+            <div class="select-wrapper">
+              <select class="form-select" id="persona-track"> <!-- Element hook for JS/CSS: #persona-track -->
+                <option value="">Pick generated track…</option>
+                <option value="0">Track 1</option>
+                <option value="1">Track 2</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="mini-label">Persona Name</div>
+            <input class="form-input" id="persona-name" placeholder="e.g. My AI Artist"/> <!-- Element hook for JS/CSS: #persona-name -->
+          </div>
+        </div>
+
+        <div style="margin-top:10px;">
+          <div class="mini-label">Persona Description</div>
+          <textarea class="form-textarea" id="persona-desc" rows="2" placeholder="Describe the singer style, tone, delivery…"></textarea> <!-- Element hook for JS/CSS: #persona-desc -->
+        </div>
+
+        <div class="persona-actions">
+          <button class="secondary-btn" id="create-persona-btn" type="button">Create / Replace Persona from Selected Track</button> <!-- Element hook for JS/CSS: #create-persona-btn -->
+          <button class="secondary-btn" id="clear-persona-btn" type="button">Clear Persona</button> <!-- Element hook for JS/CSS: #clear-persona-btn -->
+        </div>
+
+        <p class="help-text">Tip: Generate a song first, then choose Track 1 or Track 2 and create a Persona. When enabled, future generations will include this Persona for consistent artist illusion.</p>
+      </div>
+
+</div>
+</div>
+</div>
+<!-- GENERATE -->
+<div class="control-group">
+<button id="generate-btn"> <!-- Element hook for JS/CSS: #generate-btn -->
+<span id="btn-text">Generate Song</span> <!-- Element hook for JS/CSS: #btn-text -->
+<span class="hidden" id="btn-loader">Processing...</span> <!-- Element hook for JS/CSS: #btn-loader -->
+</button>
+</div>
+</div>
+<!-- OUTPUT AREA -->
+<div class="output-area">
+<div id="message-box"></div> <!-- Element hook for JS/CSS: #message-box -->
+<!-- The Prompt Preview (From Teammate's Design) -->
+<div class="section-header">Prompt Preview</div>
+<pre class="prompt-preview" id="prompt-preview"></pre> <!-- Element hook for JS/CSS: #prompt-preview -->
+<!-- The Audio Slots (From Your Logic) -->
+<div class="hidden" id="audio-container" style="margin-top: 2rem;"> <!-- Element hook for JS/CSS: #audio-container -->
+<div class="audio-slot" id="audio-slot-1"> <!-- Element hook for JS/CSS: #audio-slot-1 -->
+<span class="slot-label">Track 1</span>
+<div class="placeholder-text">Waiting...</div>
+</div>
+<div class="audio-slot" id="audio-slot-2"> <!-- Element hook for JS/CSS: #audio-slot-2 -->
+<span class="slot-label">Track 2</span>
+<div class="placeholder-text">Waiting...</div>
+</div>
+</div>
+</div>
+</div>
+  </section>
+
+  <!-- Scripts kept separate to preserve original logic -->
+  <script type="module" src="ImageScript_UPDATED.js"></script> <!-- Loads JS module (ESM) -->
+  <script defer src="MusicScript.js"></script> <!-- Loads JS (deferred if 'defer' is present) -->
+</body> <!-- End of page content -->
+</html> <!-- End of document -->
