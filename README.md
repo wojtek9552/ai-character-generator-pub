@@ -147,7 +147,7 @@ const backendUrl = "http://localhost:5000";
 
 ## 7. Security Note
 
-This project contains API keys in the source code for demonstration purposes. **Do not commit real API keys to public repositories.**
+This project doesn't contain API keys; you will have to use your own. **Do not commit real API keys to public repositories.**
 
 * Use Environment Variables (`.env`) for the Python server.
 * Use a secure backend proxy for the Frontend keys if deploying publicly.
